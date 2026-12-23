@@ -13,7 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Demo only](https://img.shields.io/badge/Demo_Only-Do_Not_Use_in_Production-red.svg)](#注意事項)
 
-Microsoft Defender for Cloud と GitHub のセキュリティ機能を紹介するためのデモリポジトリです。
+Microsoft Defender for Cloud と GitHub のセキュリティ機能用のデモリポジトリです。
 
 > **注意:** 意図的に脆弱なコード、古い依存関係、安全でない設定、資格情報を模したデータが含まれます。本番環境での利用、デプロイ、実行はしないでください。資格情報らしき値の有効性は確認していないため、実際の認証情報として扱わないでください。
 
