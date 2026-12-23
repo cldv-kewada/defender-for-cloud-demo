@@ -11,7 +11,7 @@
 [![Azure Bicep](https://img.shields.io/badge/Azure-Bicep-blue.svg)](https://learn.microsoft.com/azure/azure-resource-manager/bicep/)
 [![Demo only](https://img.shields.io/badge/Demo_Only-Simulated_Data-red.svg)](#demo-data)
 
-Defender for Cloud と GitHub のセキュリティ機能を紹介するデモ用ファイルを格納しています。
+Defender for Cloud と GitHub のセキュリティ機能のデモ用ファイルを格納しています。
 
 ## Demo files
 
