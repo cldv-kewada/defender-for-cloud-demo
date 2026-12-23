@@ -1,0 +1,30 @@
+name: Publish synthetic demo alert
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_synthetic_alert:
+        description: Publish a clearly labeled synthetic alert to GitHub Code Scanning
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  publish:
+    if: inputs.publish_synthetic_alert
+    name: Publish simulated finding
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Upload synthetic SARIF
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: demo-data/synthetic-findings.sarif
+          category: synthetic-demo-fixture
