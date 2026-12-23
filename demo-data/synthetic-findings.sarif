@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Synthetic Demo Fixture",
+          "informationUri": "https://learn.microsoft.com/azure/defender-for-cloud/github-advanced-security-overview",
+          "rules": [
+            {
+              "id": "DEMO-SYNTHETIC-001",
+              "name": "SimulatedCodeScanningAlert",
+              "shortDescription": {
+                "text": "SIMULATED: Example code scanning alert"
+              },
+              "fullDescription": {
+                "text": "This synthetic record exists only to test alert display and ingestion. It is not a scanner result and does not identify a real vulnerability."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "demo",
+                  "synthetic"
+                ],
+                "security-severity": "4.0"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "synthetic-demo-fixture"
+      },
+      "results": [
+        {
+          "ruleId": "DEMO-SYNTHETIC-001",
+          "level": "warning",
+          "message": {
+            "text": "SIMULATED DEMO ONLY. This record is stored in demo-data/synthetic-findings.sarif to verify alert presentation and ingestion. It is not a real vulnerability."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "demo-data/synthetic-findings.sarif"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "demoFingerprint": "synthetic-demo-alert-001"
+          },
+          "properties": {
+            "tags": [
+              "demo",
+              "synthetic"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

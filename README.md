@@ -10,13 +10,14 @@ Microsoft Defender for Cloud と GitHub のセキュリティ機能を連携し�
 | --- | --- |
 | CodeQL | Python サンプルコードを GitHub Actions で解析 |
 | Microsoft Security DevOps (MSDO) | Bicep の IaC をスキャンし、SARIF を GitHub Security に送信 |
+| 合成アラート | 手動実行で明示的に選択した場合のみ、シミュレーション用 SARIF を Code Scanning に送信 |
 | Defender for Cloud DevOps Security | GitHub コネクタ接続後、MSDO のスキャン結果を Azure portal で確認 |
 | GHAS と Defender for Cloud の連携 | GHAS のコード検出結果と、接続済みの実ワークロードのランタイムリスクを関連付け |
 | Secret scanning / push protection | リポジトリ設定で有効化して、誤コミット防止を確認（検出用の偽シークレットは含めません） |
 | Dependabot | GitHub Actions の依存アクションを定期確認 |
 | Azure のセキュリティ構成 | `infrastructure/main.bicep` に公開アクセス無効化などの安全な既定値を記載 |
 
-スキャン対象は安全な構成です。アラートが出ない場合も正常であり、実際の脆弱性や秘密情報を混入させて検出を演出することはしません。
+スキャン対象は安全な構成です。実際の脆弱性や秘密情報は含めません。表示テスト用の合成アラートは、実スキャンの結果と混同しないよう明確に `SIMULATED` と表示します。
 
 ## GitHub Actions
 
@@ -24,8 +25,11 @@ CodeQL は `main` への push、Pull Request、週次スケジュール、また
 
 - **CodeQL** (`.github/workflows/codeql.yml`): Python コードを解析します。
 - **Microsoft Security DevOps** (`.github/workflows/security-devops.yml`): IaC などを解析し、結果を SARIF として Security タブにアップロードします。
+- **合成アラート** (`.github/workflows/synthetic-alerts.yml`): Actions から手動実行し、`Publish the synthetic alert` を `true` にした場合のみ、`demo-data/synthetic-findings.sarif` を GitHub Code Scanning に送信します。ファイル内の結果はシミュレーション用で、実際のスキャナー検出ではありません。
 
 GitHub Security タブへの SARIF アップロードには、GitHub Advanced Security が利用できることと `security-events: write` 権限が必要です。Defender for Cloud への結果連携には、Azure 側の GitHub コネクタと GitHub Actions の OIDC フェデレーション設定も必要です。未接続でもワークフローのスキャン自体は実行できます。
+
+Defender for Cloud 側で合成 Code Scanning アラートを確認するには、GitHub コネクタと GHAS 連携が有効で、GitHub 側にアップロードしたアラートが Defender に同期される必要があります。同期の可否と表示先はテナント、ライセンス、コネクタ設定に依存します。合成アラートは稼働ワークロードに結び付かないため、ランタイムリスクや実リソースの Defender アラートを生成するものではありません。Secret scanning のアラートも生成しません。
 
 Secret scanning、push protection、Dependabot alerts は GitHub repository の **Settings > Security > Code security and analysis** で利用可能な機能を有効にしてください。プランや repository の公開状態によって利用可否が異なります。
 
