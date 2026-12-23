@@ -13,7 +13,7 @@
     "mongoose": "5.11.0",
     "sequelize": "5.22.3",
     "handlebars": "4.7.6",
-    "marked": "2.0.0",
+    "marked": "4.0.10",
     "glob-parent": "5.1.1",
     "tar": "6.1.0",
     "path-parse": "1.0.6",
