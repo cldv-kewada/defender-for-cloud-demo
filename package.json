@@ -14,7 +14,7 @@
     "sequelize": "5.22.3",
     "handlebars": "4.7.6",
     "marked": "2.0.0",
-    "glob-parent": "5.1.1",
+    "glob-parent": "5.1.2",
     "tar": "6.1.0",
     "path-parse": "1.0.6",
     "trim-newlines": "3.0.0",
