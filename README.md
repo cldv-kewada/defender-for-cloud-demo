@@ -1,4 +1,4 @@
-# Defender for Cloud セキュリティデモ
+# Defender for Cloud Security Demo
 
 [![GitHub last commit](https://img.shields.io/github/last-commit/cldv-kewada/defender-for-cloud-demo?color=green)](https://github.com/cldv-kewada/defender-for-cloud-demo/commits)
 [![GitHub repo size](https://img.shields.io/github/repo-size/cldv-kewada/defender-for-cloud-demo)](https://github.com/cldv-kewada/defender-for-cloud-demo)
