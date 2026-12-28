@@ -27,7 +27,7 @@
     "kind-of": "6.0.2",
     "elliptic": "6.5.3",
     "decompress": "4.2.0",
-    "highlight.js": "10.4.0"
+    "highlight.js": "10.4.1"
   },
   "devDependencies": {
     "webpack": "4.44.0",
