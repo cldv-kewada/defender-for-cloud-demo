@@ -35,7 +35,7 @@ pip==20.3.3
 idna==3.6
 
 # CVE-2022-40897 - ReDoS
-setuptools==59.0.0
+setuptools==84.1.0
 
 # CVE-2023-37920 - Removal of e-Tugra root certificate
 certifi==2022.12.7
