@@ -14,7 +14,7 @@ requests==2.28.0
 urllib3==1.26.4
 
 # CVE-2022-42969 - ReDoS
-py==1.9.0
+py==1.11.0
 
 # CVE-2021-23336 - Web cache poisoning
 python==3.8.0
